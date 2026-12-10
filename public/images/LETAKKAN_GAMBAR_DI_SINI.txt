@@ -1,0 +1,8 @@
+Letakkan file gambar Anda di folder ini dengan nama berikut:
+
+- logo-asuy.png           -> logo ASUY (dipakai di navbar, loading screen, dan footer)
+- foto-profil.jpg         -> foto profil untuk halaman Home
+- sertifikat-lkbb.jpg     -> foto sertifikat atau dokumentasi lomba LKBB ALASKA
+
+Jika file belum ada, website tetap berjalan dan menampilkan kotak placeholder.
+Setelah mengganti file, nama file harus sama persis (huruf besar/kecil juga berpengaruh di GitHub Pages).

@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tema gelap (default): dominan hitam-navy dengan aksen Electric Blue */
+:root {
+  --bg: 5 8 18;
+  --surface: 11 18 34;
+  --fg: 226 232 240;
+  --muted: 148 163 184;
+  --accent: 0 153 255;
+  --line: 30 42 72;
+}
+
+/* Tema terang */
+html.light {
+  --bg: 244 247 252;
+  --surface: 255 255 255;
+  --fg: 15 23 42;
+  --muted: 71 85 105;
+  --accent: 0 102 230;
+  --line: 208 218 234;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-fg font-body antialiased transition-colors duration-300;
+}
+
+/* Latar futuristik: grid tipis yang memudar dari atas */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.35) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at top, black 15%, transparent 70%);
+}
+
+@layer components {
+.section-title {
+  @apply font-display text-3xl font-bold tracking-tight sm:text-4xl;
+}
+
+.glow-hover {
+  @apply transition duration-300;
+}
+
+.glow-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px rgb(var(--accent) / 0.5), 0 0 22px -8px rgb(var(--accent) / 0.45);
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-medium text-white transition duration-300 hover:brightness-110 hover:shadow-[0_0_18px_-4px_rgb(var(--accent)/0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-lg border border-line px-5 py-2.5 font-medium text-fg transition duration-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
